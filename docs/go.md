@@ -1,5 +1,7 @@
 # Termway 本机服务
 
+[返回 Termway 用户使用指南](USER_GUIDE.md)
+
 > [Termway 使用说明](../README.md)
 
 首次执行 `npm ci` 和 `npm start`。更新源码后重新运行 `npm start`。服务只监听本机回环地址。

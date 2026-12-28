@@ -1,5 +1,7 @@
 # Termway · SSH 终端
 
+**[用户使用指南](docs/USER_GUIDE.md)** · [确认命令会发到哪台主机](docs/USER_GUIDE.md#确认命令会发到哪台主机) · [常见问题](docs/USER_GUIDE.md#常见问题排查)
+
 管理多路终端会话、分屏与文件传输，在连接前核对服务器身份。
 
 ![Termway 界面](docs/preview.png)
