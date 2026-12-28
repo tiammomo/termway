@@ -1,0 +1,46 @@
+import { test, expect } from '@playwright/test'
+
+test('切换示例主机保留命令草稿，重新连接不创建真实会话', async ({ page }) => {
+  const sockets = []
+  page.on('websocket', socket => sockets.push(socket.url()))
+  await page.goto('/')
+  const pane = page.locator('.ssh-pane:visible')
+  await expect(pane.locator('.ssh-practice, .lab')).toHaveCount(0)
+  await pane.locator('.xterm').click()
+  await page.keyboard.type('echo draft')
+  await page.locator('.ssh-host').filter({ hasText: 'api-01' }).click()
+  await expect(pane.locator('.xterm-rows')).not.toContainText('echo draft')
+  await page.locator('.ssh-tab-btn').filter({ hasText: 'web-01' }).click()
+  await pane.locator('.xterm').click()
+  await page.keyboard.press('Enter')
+  await expect(pane.locator('.xterm-rows')).toContainText('echo draftdraft')
+  await pane.getByTitle('断开连接').click()
+  await pane.getByText('重新连接').click()
+  await expect(pane.locator('.xterm-rows')).toContainText('web-01')
+  expect(sockets).toEqual([])
+})
+
+test('窄屏搜索可区分大小写和全字，操作后焦点回到终端', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.goto('/')
+  const pane = page.locator('.ssh-pane:visible')
+  await pane.getByTitle('搜索终端', { exact: false }).click()
+  const search = pane.getByRole('search')
+  const query = search.getByRole('textbox')
+  await query.fill('UBUNTU')
+  await expect(search).toContainText('已定位')
+  await search.getByTitle('区分大小写').click()
+  await expect(search).toContainText('未找到')
+  await query.fill('Ubun')
+  await expect(search).toContainText('已定位')
+  await search.getByTitle('全字匹配').click()
+  await expect(search).toContainText('未找到')
+  await query.fill('Ubuntu')
+  await expect(search).toContainText('已定位')
+  for (const selector of ['.ssh-toolbar', '.ssh-find']) {
+    expect(await pane.locator(selector).evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+  }
+  await query.press('Escape')
+  await expect(search).toBeHidden()
+  await expect(pane.locator('textarea')).toBeFocused()
+})

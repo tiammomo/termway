@@ -1,0 +1,7 @@
+html[data-theme=dark] {
+  .ssh-info h3, .ssh-pin > div { color:var(--subtle); }
+  .ssh-pin, .ssh-host-icon, .ssh-auth button[aria-pressed=true], .ssh-tabs .tab.active:hover { background:var(--surface); }
+  .ssh-host-icon { color:var(--muted); }
+  .active .ssh-host-icon { background:var(--brand); color:white; }
+  .ssh-add { border-color:var(--input-border); }
+}

@@ -1,0 +1,200 @@
+.palette[data-ui-c2f81420] {
+  width: min(536px, 94vw);
+  max-width: unset;
+  position: fixed;
+  margin: 0 auto;
+  top: min(15vh, 110px);
+  border-radius: 15px;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 22px 80px #0a102a42;
+}
+.palette[open][data-ui-c2f81420] {
+  display: flex;
+  flex-direction: column;
+  max-height: 75dvh;
+}
+.palette[data-ui-c2f81420]::backdrop {
+  background: #10182d55;
+  backdrop-filter: blur(2px);
+}
+.palette-head[data-ui-c2f81420] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  padding: 13px 15px 13px 18px;
+  border-bottom: 1px solid var(--line);
+}
+input[data-ui-c2f81420] {
+  flex: 1;
+  font-size: 15px;
+  outline: none;
+}
+.results[data-ui-c2f81420] {
+  padding: 6px 8px 10px;
+  overflow: auto;
+  max-height: 420px;
+  scrollbar-width: thin;
+}
+h4[data-ui-c2f81420] {
+  font-size: 11px;
+  font-weight: 550;
+  padding: 10px 11px 4px;
+  color: var(--muted);
+}
+.results button[data-ui-c2f81420] {
+  width: 100%;
+  gap: 10px;
+  justify-content: start;
+  text-align: left;
+  padding: 8px 11px;
+  height: 37px;
+}
+.results svg[data-ui-c2f81420] {
+  color: var(--muted);
+}
+.results button[aria-selected='true'][data-ui-c2f81420],
+.results button[aria-selected='true'] svg[data-ui-c2f81420] {
+  background: var(--tint);
+  color: var(--accent);
+}
+small[data-ui-c2f81420] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+kbd[data-ui-c2f81420] {
+  color: var(--muted);
+  padding: 0 5px;
+}
+p[data-ui-c2f81420] {
+  padding: 32px 12px;
+  text-align: center;
+  color: var(--muted);
+}
+footer[data-ui-c2f81420],
+footer span[data-ui-c2f81420] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+footer[data-ui-c2f81420] {
+  padding: 9px 18px;
+  gap: 18px;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.scopes[data-ui-c2f81420] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.scopes button[data-ui-c2f81420] {
+  font-size: 12px;
+  padding: 4px 10px;
+  color: var(--muted);
+}
+.scopes button[aria-pressed='true'][data-ui-c2f81420] {
+  color: var(--accent);
+  background: var(--tint);
+  font-weight: 550;
+}
+.total[data-ui-c2f81420] {
+  font-size: 11px;
+  color: var(--muted);
+}
+.pin[data-ui-c2f81420] {
+  padding: 4px 7px;
+  color: var(--accent);
+  font-size: 12px;
+}
+.limit[data-ui-c2f81420] {
+  padding: 6px 16px;
+  color: var(--orange);
+  font-size: 12px;
+}
+.pin-hit[data-ui-c2f81420] {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  margin-right: -6px;
+}
+.results .pin-hit svg[data-ui-c2f81420] {
+  background: transparent;
+}
+.results .pin-hit.pinned svg[data-ui-c2f81420],
+.results .pin-hit:hover svg[data-ui-c2f81420] {
+  color: var(--accent);
+}
+.pin-hit[data-ui-c2f81420]:hover {
+  background: var(--surface);
+  box-shadow: 0 1px 3px #0001;
+}
+.unavailable[data-ui-c2f81420] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .pin-hit[data-ui-c2f81420]:not(.pinned) {
+    opacity: 0;
+  }
+  .results button:hover .pin-hit[data-ui-c2f81420],
+  .results button[aria-selected='true'] .pin-hit[data-ui-c2f81420] {
+    opacity: 1;
+  }
+}
+footer[data-ui-c2f81420] {
+  min-height: 45px;
+  flex: none;
+  padding: 6px 14px;
+}
+@media (max-width: 500px) {
+  .esc[data-ui-c2f81420] {
+    display: none;
+  }
+  .scopes[data-ui-c2f81420] {
+    gap: 3px;
+    padding: 7px 9px;
+  }
+  .scopes button[data-ui-c2f81420] {
+    padding-inline: 6px;
+  }
+  footer[data-ui-c2f81420] {
+    gap: 8px;
+  }
+  kbd[data-ui-c2f81420] {
+    display: none;
+  }
+}
+@media (max-height: 540px) {
+  .palette[data-ui-c2f81420] {
+    top: 2dvh;
+  }
+  .palette[open][data-ui-c2f81420] {
+    max-height: 96dvh;
+  }
+  .palette-head[data-ui-c2f81420],
+  .scopes[data-ui-c2f81420],
+  footer[data-ui-c2f81420] {
+    padding-block: 5px;
+  }
+}

@@ -1,0 +1,114 @@
+.mp-profile,
+.mp-vault header,
+.mp-vault footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mp-profile {
+  margin: 6px 0;
+  min-width: 0;
+}
+.mp-profile small {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.mp-profile button,
+.mp-vault button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  padding: 6px 9px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 8px;
+}
+.mp-profile button:hover,
+.mp-vault button:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+dialog.mp-vault {
+  --mp-bg: #fff;
+  --mp-text: #16322d;
+  --mp-border: #d7e4df;
+  --mp-muted: #526861;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  color: var(--mp-text);
+  background: var(--mp-bg);
+  padding: 0;
+  border: 1px solid var(--mp-border);
+  border-radius: 16px;
+  width: min(420px, 94vw);
+  max-height: 92dvh;
+  box-shadow: 0 20px 72px #06191430;
+  text-align: left;
+  overflow: auto;
+}
+[data-theme='dark'] dialog.mp-vault,
+.dark dialog.mp-vault {
+  --mp-bg: #152425;
+  --mp-text: #edf9f5;
+  --mp-border: #425956;
+  --mp-muted: #b9cdc8;
+  color-scheme: dark;
+}
+dialog.mp-vault::backdrop {
+  background: #091c2366;
+}
+.mp-vault form {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  font:
+    14px/1.55 system-ui,
+    sans-serif;
+}
+.mp-vault h2 {
+  margin: 0;
+  font-size: 17px;
+  flex: 1;
+  color: inherit;
+}
+.mp-vault p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mp-muted);
+}
+.mp-vault label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+}
+.mp-vault input,
+.mp-vault select {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 9px;
+  border: 1px solid var(--mp-border);
+  border-radius: 8px;
+  background: var(--mp-bg);
+}
+.mp-vault footer {
+  justify-content: flex-end;
+}
+.mp-vault button[type='submit'] {
+  color: white;
+  background: #12674f;
+  padding: 7px 13px;
+}
+.mp-vault [role='alert'] {
+  color: #d55446;
+}

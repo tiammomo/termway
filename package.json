@@ -1,0 +1,55 @@
+{
+  "name": "termway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:web": "vite build --outDir dist-full",
+    "build:go": "go build -trimpath -o bin/ .",
+    "build": "npm run build:web && npm run build:go",
+    "start": "npm run build && npm run serve",
+    "serve": "node server/index.mjs",
+    "test:go": "go test ./...",
+    "test": "node --test test/*.test.mjs && npm run test:go",
+    "test:ui": "playwright test",
+    "check": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@fontsource-variable/noto-sans-sc": "^5.2.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-search": "^0.15.0",
+    "@xterm/xterm": "^5.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "mobx": "^7.1.9",
+    "mobx-react-lite": "^5.1.4",
+    "lucide-react": "^1.96.0",
+    "@radix-ui/react-tooltip": "^1.5.2",
+    "@tanstack/react-query": "^5.108.10"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "axe-core": "^4.11.4",
+    "vite": "^7.3.8",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "5.9",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "ws": "^8.18.0",
+    "ssh2": "^1.16.0"
+  },
+  "description": "管理多路终端会话、分屏与文件传输，在连接前核对服务器身份。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tiammomo/termway.git"
+  },
+  "license": "Apache-2.0"
+}

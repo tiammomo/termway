@@ -1,0 +1,71 @@
+.ssh-layout .ss-button {
+  padding: 0 7px;
+  height: 28px;
+  gap: 6px;
+  font: 550 12px var(--mono);
+  color: var(--accent);
+  background: var(--tint);
+}
+dialog.ssh-sessions {
+  color: var(--text);
+  background: var(--surface);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  width: min(560px, calc(100% - 24px));
+  margin: auto;
+  padding: 0;
+  box-shadow: 0 26px 80px #050c2438;
+}
+.ssh-sessions::backdrop { background: #0b153a70; }
+.ssh-sessions[open] { display: flex; flex-direction: column; max-height: min(82dvh, 680px); }
+.ssh-sessions :is(header, footer, .ss-row, .ss-search, .ss-target > span, .ss-state, .ss-icon) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ssh-sessions header { padding: 18px 20px; }
+.ssh-sessions h2 { font-size: 16px; font-weight: 620; margin-right: auto; }
+.ssh-sessions .ss-icon { padding: 8px; background: var(--tint); color: var(--accent); border-radius: 10px; }
+.ssh-sessions .ss-total { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.ssh-sessions .ss-search {
+  color: var(--muted);
+  padding: 0 12px;
+  margin: 0 20px;
+  border-radius: 9px;
+  border: 1px solid var(--input-border);
+  background: var(--panel);
+}
+.ssh-sessions .ss-search:focus-within { border-color: var(--accent); }
+.ssh-sessions input[type=search] {
+  height: 36px;
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  color: var(--text);
+  font-size: 13px;
+}
+.ssh-sessions .ss-body { overflow-y: auto; min-height: 78px; padding: 10px 12px; }
+.ssh-sessions .ss-row { padding: 6px 10px; margin: 2px 0; border-radius: 10px; }
+.ssh-sessions .ss-row:hover { background: var(--panel); }
+.ssh-sessions .ss-row[data-active=true], .ssh-sessions .ss-row:has(input:checked) { background: var(--tint); }
+.ssh-sessions input[type=checkbox] { accent-color: var(--brand); width: 15px; height: 15px; }
+.ssh-sessions .ss-target { display: block; text-align: left; flex: 1; min-width: 0; padding: 4px 6px; opacity: 1; }
+.ssh-sessions .ss-target:hover:enabled { background: transparent; color: var(--accent); }
+.ssh-sessions .ss-target strong { font-size: 14px; font-weight: 560; }
+.ssh-sessions .ss-target bdi { display: block; font-size: 12px; margin-top: 3px; color: var(--muted); }
+.ssh-sessions .ss-target small { font-size: 11px; color: var(--accent); }
+.ssh-sessions .ss-state { margin-left: auto; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.ssh-sessions footer { border-top: 1px solid var(--line); padding: 14px 20px; justify-content: space-between; }
+.ssh-sessions p { line-height: 1.65; color: var(--muted); padding: 6px 20px; font-size: 13px; }
+.ssh-sessions .ss-danger { border: 0; color: white; background: #b52639; }
+.ssh-sessions .ss-danger:hover:enabled { background: #961e2e; }
+@media (max-width: 520px) {
+  .ssh-sessions :is(header, footer) { padding: 12px; gap: 7px; }
+  .ssh-sessions .ss-search { margin: 0 12px; }
+  .ssh-sessions .ss-body { padding: 8px; }
+  .ssh-sessions .ss-row { gap: 1px; padding-inline: 6px; }
+  .ssh-sessions .ss-target > span { gap: 4px; }
+  .ssh-sessions .ss-target small { display: none; }
+  .ssh-sessions .btn { padding: 6px; font-size: 12px; }
+  .ssh-layout .ss-button { gap: 3px; padding: 0 4px; }
+}
